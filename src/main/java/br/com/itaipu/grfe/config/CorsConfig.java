@@ -15,7 +15,7 @@ public class CorsConfig {
 
     private final List<String> origensPermitidas;
 
-    public CorsConfig(@Value("${app.cors.allowed-origins:http://localhost:4200}") String origens) {
+    public CorsConfig(@Value("${app.cors.allowed-origins:*}") String origens) {
         this.origensPermitidas = Arrays.stream(origens.split(","))
                 .map(String::trim)
                 .filter(origem -> !origem.isEmpty())
